@@ -1,12 +1,13 @@
 [build-system]
-requires = ["setuptools>=64.0.0", "wheel"]
+requires = ["setuptools>77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pastas_plugins"
 dynamic = ["version"]
 description = "Repository containing plugins to further enhance your pastas experience."
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
 authors = [{ name = "Pastas Developers Team" }]
 maintainers = [
@@ -22,7 +23,6 @@ classifiers = [
         'Development Status :: 3 - Alpha',
         'Intended Audience :: Science/Research',
         'Intended Audience :: Other Audience',
-        'License :: OSI Approved :: MIT License',
         'Programming Language :: Python :: 3 :: Only',
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
