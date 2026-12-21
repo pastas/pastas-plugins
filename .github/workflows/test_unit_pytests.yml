@@ -20,6 +20,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # NOTE: pyemu 1.7.0 (latest PyPI release) caps pandas<3, which forces a
+        # pandas 2.3.3 source build on Python 3.15 that segfaults in pandas'
+        # datetime code (pandas 2.3.3 has no cp315 wheel and predates pandas'
+        # Python 3.15 datetime fix). The cap is lifted on pyemu main
+        # (https://github.com/pypest/pyemu/commit/d64015c32b6200cf6389ba003cdb7bd4bc32baf4)
+        # but not yet released. The py315 jobs that install pyemu (rml_solver
+        # and all) are marked allow_failure below; remove those flags and the
+        # continue-on-error line once pyemu>=1.8.0 is available on PyPI.
         include:
           - name: Test suite for modflow plugin with py311-ubuntu
             python: "3.11"
@@ -51,6 +59,7 @@ jobs:
           - name: Test suite for rml_solver plugin with py315-ubuntu
             python: "3.15"
             toxenv: rml_solver
+            allow_failure: true
           - name: Test suite for dataworth plugin with py311-ubuntu
             python: "3.11"
             toxenv: dataworth
@@ -60,6 +69,8 @@ jobs:
           - name: Test suite for all unit tests
             python: "3.15"
             toxenv: all
+            allow_failure: true
+    continue-on-error: ${{ matrix.allow_failure || false }}
     env:
       # Color Output
       # Rich (pip)
