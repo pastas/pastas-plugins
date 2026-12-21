@@ -20,30 +20,38 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # NOTE: the rml_solver and all jobs run on Python 3.14 instead of 3.15
+        # because pyemu 1.7.0 (latest PyPI release) caps pandas<3, which forces
+        # a pandas 2.3.3 source build on 3.15 that segfaults in pandas'
+        # datetime code (pandas 2.3.3 has no cp315 wheel and predates pandas'
+        # Python 3.15 datetime fix). The cap is lifted on pyemu main
+        # (https://github.com/pypest/pyemu/commit/d64015c32b6200cf6389ba003cdb7bd4bc32baf4)
+        # but not yet released. Switch these jobs back to 3.15 once
+        # pyemu>=1.8.0 is available on PyPI.
         include:
           - name: Test suite for modflow plugin with py311-ubuntu
             python: "3.11"
             toxenv: modflow
-          - name: Test suite for modflow plugin with py314-ubuntu
-            python: "3.14"
+          - name: Test suite for modflow plugin with py315-ubuntu
+            python: "3.15"
             toxenv: modflow
           - name: Test suite for responses plugin with py311-ubuntu
             python: "3.11"
             toxenv: responses
-          - name: Test suite for responses plugin with py314-ubuntu
-            python: "3.14"
+          - name: Test suite for responses plugin with py315-ubuntu
+            python: "3.15"
             toxenv: responses
           - name: Test suite for reservoirs plugin with py311-ubuntu
             python: "3.11"
             toxenv: reservoirs
-          - name: Test suite for reservoirs plugin with py314-ubuntu
-            python: "3.14"
+          - name: Test suite for reservoirs plugin with py315-ubuntu
+            python: "3.15"
             toxenv: reservoirs
           - name: Test suite for cross_correlation plugin with py311-ubuntu
             python: "3.11"
             toxenv: cross_correlation
-          - name: Test suite for cross_correlation plugin with py314-ubuntu
-            python: "3.14"
+          - name: Test suite for cross_correlation plugin with py315-ubuntu
+            python: "3.15"
             toxenv: cross_correlation
           - name: Test suite for rml_solver plugin with py311-ubuntu
             python: "3.11"
@@ -54,10 +62,10 @@ jobs:
           - name: Test suite for dataworth plugin with py311-ubuntu
             python: "3.11"
             toxenv: dataworth
-          - name: Test suite for dataworth plugin with py314-ubuntu
-            python: "3.14"
+          - name: Test suite for dataworth plugin with py315-ubuntu
+            python: "3.15"
             toxenv: dataworth
-          - name: Test suite for all unit tests
+          - name: Test suite for all unit tests with py314-ubuntu
             python: "3.14"
             toxenv: all
     env:
